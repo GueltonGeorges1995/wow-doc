@@ -1,0 +1,64 @@
+:root {
+  --wd-titres: 'Cinzel', Georgia, serif;
+  --sl-font: 'Source Sans 3';
+  --sl-text-base: 1.125rem;
+  --sl-text-body: 1.125rem;
+  --sl-text-sm: 1rem;
+
+  /* Thème sombre (défaut de Starlight) : cuir et doré */
+  --wd-or: #d9a941;
+  --wd-carte: #2a2219;
+  --wd-rouge: #ff8a7a;
+  --sl-color-accent-low: #3a2c12;
+  --sl-color-accent: #a87a1f;
+  --sl-color-accent-high: #f0c96f;
+  --sl-color-white: #fdf6e3;
+  --sl-color-gray-1: #f0e6d0;
+  --sl-color-gray-2: #d6c8ab;
+  --sl-color-gray-3: #ab9c80;
+  --sl-color-gray-4: #6b5d47;
+  --sl-color-gray-5: #453a2b;
+  --sl-color-gray-6: #221b14;
+  --sl-color-black: #17120d;
+}
+
+/* Thème clair : parchemin */
+:root[data-theme='light'] {
+  --wd-or: #b8862b;
+  --wd-carte: #ecdfc1;
+  --wd-rouge: #a8231c;
+  --sl-color-accent-low: #ead7a6;
+  --sl-color-accent: #7d5108;
+  --sl-color-accent-high: #4f3305;
+  --sl-color-white: #2a1e10;
+  --sl-color-gray-1: #35291a;
+  --sl-color-gray-2: #4a3b28;
+  --sl-color-gray-3: #66553d;
+  --sl-color-gray-4: #8f7c5e;
+  --sl-color-gray-5: #cdb98f;
+  --sl-color-gray-6: #ece0c4;
+  --sl-color-gray-7: #f1e7cf;
+  --sl-color-black: #f7f0df;
+}
+
+h1, h2, h3, .site-title {
+  font-family: var(--wd-titres);
+}
+
+h1, .site-title {
+  color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--wd-or);
+}
+
+.page > .header {
+  border-bottom: 2px solid var(--wd-or);
+}
+
+/* Chiffres de même hauteur : les guides en contiennent beaucoup. */
+body {
+  font-variant-numeric: lining-nums;
+}

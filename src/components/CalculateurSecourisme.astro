@@ -1,0 +1,146 @@
+---
+import { COMPETENCE_MAX, TISSUS, lienObjet, position, prochaineEtape, tissusRestants } from '../data/secourisme.ts';
+
+const besoins = tissusRestants(1);
+---
+
+<div class="calculateur not-content">
+  <div class="rouleau" aria-hidden="true">
+    <svg viewBox="0 0 84 132" preserveAspectRatio="none">
+      <ellipse cx="50" cy="66" rx="34" ry="66" fill="#c9b98f"></ellipse>
+      <ellipse cx="36" cy="66" rx="34" ry="66" fill="#f3ead2"></ellipse>
+      <g fill="none" stroke="#b7a577" stroke-width="2">
+        <ellipse cx="36" cy="66" rx="27" ry="53"></ellipse>
+        <ellipse cx="36" cy="66" rx="20" ry="40"></ellipse>
+        <ellipse cx="36" cy="66" rx="13" ry="27"></ellipse>
+      </g>
+      <ellipse cx="36" cy="66" rx="6" ry="13" fill="#8d7c50"></ellipse>
+    </svg>
+    <div class="bande">
+      {
+        TISSUS.map((t) => (
+          <div class="tissu" style={`width:${position(t.a) - position(t.de)}%;background-color:${t.couleur}`}>
+            {t.nom.replace('Étoffe runique', 'Runique')}
+          </div>
+        ))
+      }
+      <span class="arret" style={`left:${position(125)}%`}>125 : livres</span>
+      <span class="arret" style={`left:${position(225)}%`}>225 : Triage</span>
+      <i class="repere" data-repere style="left:0%"><b>1</b></i>
+    </div>
+  </div>
+
+  <div class="reglage">
+    <label for="competence">Ma compétence</label>
+    <input type="range" id="competence" min="1" max={COMPETENCE_MAX} value="1" data-curseur />
+    <input type="number" min="1" max={COMPETENCE_MAX} value="1" inputmode="numeric" aria-label="Ma compétence, en chiffres" data-nombre />
+  </div>
+  <p class="prochaine" aria-live="polite" data-prochaine>{prochaineEtape(1)}</p>
+
+  <p class="titre-tissus">Tissus à réunir</p>
+  <ul class="tissus">
+    {
+      TISSUS.map((t, i) => (
+        <li>
+          <a href={lienObjet(t.objet)} style={`--c:${t.couleur}`} data-besoin={i}>
+            <b>{besoins[i]}</b>
+            <span>{t.nom}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="note">C’est une estimation : prends un peu de marge.</p>
+</div>
+
+<script>
+  import { ETAPES, estEnCours, fabricationsRestantes, normaliser, position, prochaineEtape, tissusRestants } from '../data/secourisme.ts';
+
+  const CLE = 'wow-doc:secourisme';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const curseur = $<HTMLInputElement>('[data-curseur]');
+  const nombre = $<HTMLInputElement>('[data-nombre]');
+  const repere = $<HTMLElement>('[data-repere]');
+
+  function afficher(c: number) {
+    repere.style.left = `${position(c)}%`;
+    repere.firstElementChild!.textContent = String(c);
+    $('[data-prochaine]').textContent = prochaineEtape(c);
+    tissusRestants(c).forEach((n, i) => {
+      const a = $(`[data-besoin="${i}"]`);
+      a.classList.toggle('aucun', n === 0);
+      a.querySelector('b')!.textContent = String(n);
+    });
+    document.querySelectorAll<HTMLElement>('[data-etape]').forEach((el) => {
+      const e = ETAPES[Number(el.dataset.etape)]!;
+      const n = fabricationsRestantes(e, c);
+      el.classList.toggle('fait', n === 0);
+      el.classList.toggle('en-cours', estEnCours(e, c));
+      el.querySelector('[data-restant]')!.textContent = n ? `≈ ${n}` : 'Fait';
+    });
+  }
+
+  function regler(v: unknown, saisieEnCours = false) {
+    const c = normaliser(v);
+    curseur.value = String(c);
+    if (!saisieEnCours) nombre.value = String(c);
+    afficher(c);
+    try { localStorage.setItem(CLE, String(c)); } catch {}
+  }
+
+  curseur.addEventListener('input', () => regler(curseur.value));
+  nombre.addEventListener('input', () => nombre.value && regler(nombre.value, true));
+  nombre.addEventListener('change', () => regler(nombre.value));
+
+  let depart: string | null = null;
+  try { depart = localStorage.getItem(CLE); } catch {}
+  regler(depart ?? 1);
+</script>
+
+<style>
+  .calculateur {
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--wd-or);
+    border-radius: 6px;
+    background: #17366f;
+    color: #fff;
+  }
+  .rouleau { display: flex; align-items: stretch; height: 56px; margin: 1.3rem 0 1.9rem; }
+  .rouleau svg { flex: none; width: 38px; height: 100%; z-index: 1; }
+  .bande { position: relative; flex: 1; display: flex; min-width: 0; margin-left: -15px; }
+  .tissu {
+    display: flex; align-items: center; justify-content: center;
+    color: #1b2136; font-size: 0.9375rem; font-weight: 600; border-right: 2px dashed #1b213655;
+    background-image:
+      repeating-linear-gradient(90deg, #fff3 0 1px, #0000 1px 5px),
+      repeating-linear-gradient(0deg, #0001 0 1px, #0000 1px 5px);
+  }
+  .tissu:last-of-type { border: 0; }
+  .arret { position: absolute; top: 100%; margin-top: 0.3rem; transform: translateX(-50%); font-size: 0.875rem; white-space: nowrap; }
+  .repere { position: absolute; top: -18px; bottom: -4px; width: 4px; margin-left: -2px; background: #c9222e; z-index: 2; }
+  .repere b {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    padding: 0 8px; border-radius: 4px; background: #c9222e; font-style: normal; font-size: 0.9375rem; line-height: 1.5;
+  }
+  .reglage { display: flex; align-items: center; gap: 0.5rem 1rem; }
+  .reglage label { font-weight: 700; }
+  .reglage input[type='range'] { flex: 1; min-width: 0; height: 44px; accent-color: #f0c35a; }
+  .reglage input[type='number'] {
+    width: 76px; height: 44px; border: 0; border-radius: 4px; background: #fff; color: #14213d;
+    font: inherit; font-size: 1.2rem; font-weight: 700; text-align: center;
+  }
+  .reglage input:focus-visible, .tissus a:focus-visible { outline: 3px solid #ffd45e; outline-offset: 2px; }
+  .prochaine { margin: 0.25rem 0 0; font-weight: 600; line-height: 1.4; }
+  .titre-tissus { margin: 0.9rem 0 0.4rem; font-weight: 700; color: #f6d583; }
+  .tissus { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 0.6rem 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .tissus a { display: block; padding-top: 0.25rem; border-top: 6px solid var(--c); color: inherit; line-height: 1.25; text-decoration: none; }
+  .tissus b { display: block; font-size: 1.5rem; font-weight: 700; }
+  .tissus span { font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 3px; }
+  .tissus a.aucun { opacity: 0.6; }
+  .note { margin: 0.6rem 0 0; font-size: 0.9375rem; color: #dbe6ff; }
+  @media (max-width: 40rem) {
+    .calculateur { padding: 0.9rem; }
+    .rouleau { height: 76px; }
+    .tissu { writing-mode: vertical-rl; font-size: 0.8125rem; }
+  }
+</style>

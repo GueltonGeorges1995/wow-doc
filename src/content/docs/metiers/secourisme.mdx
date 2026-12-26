@@ -1,0 +1,62 @@
+---
+title: Secourisme 1-300
+description: Monter le secourisme de 1 à 300 dans WoW Forever côté Alliance, avec un calculateur de bandages et de tissus.
+verifieLe: 2026-12-26
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Calculateur from '../../../components/CalculateurSecourisme.astro';
+import Etapes from '../../../components/EtapesSecourisme.astro';
+
+Côté Alliance. Mets ta compétence, et tu vois ce qu'il te reste à fabriquer. La page s'en souvient pour la prochaine fois.
+
+<Calculateur />
+
+## 1 à 150 : en ville
+
+Va voir un formateur :
+
+- **Hurlevent :** Shaina Fuller, place de la Cathédrale (52.9, 44.9)
+- **Forgefer :** Nissa Firestone, Grande Forge (54.8, 58.6)
+- **Darnassus :** Dannelor, terrasse des Artisans (51.5, 13.7)
+
+Repasse à 50 pour devenir Compagnon, puis à 80, 115 et 150 pour les nouvelles recettes.
+
+<Etapes arret="ville" />
+
+<Aside type="caution" title="À vérifier en jeu">
+  Un autre guide place Shaina Fuller en 42.4, 26.8. Si tu ne la trouves pas, demande à un garde.
+</Aside>
+
+## 150 à 225 : les livres d'Arathi
+
+Dès 125, file voir [Deneb Walker](https://www.wowhead.com/forever/fr/npc=2805) au donjon de Stromgarde (27.1, 58.8). Prends les trois livres d'un coup, ça t'évite de revenir :
+
+- [Expert en premiers soins - Sous les pansements](https://www.wowhead.com/forever/fr/item=16084), à lire dès 125
+- [Manuel : Bandage épais en soie](https://www.wowhead.com/forever/fr/item=16112), pour 180
+- [Manuel : Bandage en tisse-mage](https://www.wowhead.com/forever/fr/item=16113), pour 210
+
+<Etapes arret="arathi" />
+
+## 225 à 300 : la quête Triage
+
+**Il faut être niveau 35.** À Theramore, le docteur Gustaf VanHowzen (67.6, 48.8) te donne [Triage](https://www.wowhead.com/forever/fr/quest=6624) : sauve 15 blessés avant que 6 ne meurent.
+
+- Soigne d'abord les plus mal en point.
+- Au 15e sauvé, rends la quête tout de suite : elle peut encore échouer.
+
+Repasse voir le docteur à 240, 260 et 290 pour les recettes.
+
+<Etapes arret="theramore" />
+
+<Aside type="caution" title="À vérifier en jeu">
+  Wowhead n'a pas confirmé que le docteur donne bien ces recettes. Deux autres guides disent que oui.
+</Aside>
+
+## Et les potions ?
+
+Dans Forever, le secourisme fabrique aussi des potions de soins. Elles peuvent remplacer certains bandages, mais plusieurs recettes demandent un manuel à trouver ou à acheter.
+
+## Sources
+
+[Wowhead](https://www.wowhead.com/forever/profession-leveling-guides/first-aid), [Wow-Professions](https://www.wow-professions.com/forever/first-aid-leveling-guide), [Warcraft Tavern](https://www.warcrafttavern.com/forever/guides/first-aid-leveling/) et [Kami-Labs](https://kami-labs.fr/guide-secourisme-wow-forever/) (en français). Les quantités sont un peu plus larges que celles de Wowhead, pour éviter de tomber à court.

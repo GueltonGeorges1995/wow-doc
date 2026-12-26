@@ -1,0 +1,38 @@
+---
+import { ETAPES, TISSUS, type Arret } from '../data/secourisme.ts';
+
+interface Props {
+  arret: Arret;
+}
+const { arret } = Astro.props;
+const etapes = ETAPES.map((e, i) => ({ ...e, i, matiere: TISSUS[e.tissu]! })).filter((e) => e.arret === arret);
+---
+
+<ol class="etapes not-content">
+  {
+    etapes.map((e) => (
+      <li data-etape={e.i} style={`--c:${e.matiere.couleur}`}>
+        <b>{e.de}-{e.a}</b>
+        <span>
+          {e.bandage}
+          <small>{e.tissuParBandage} {e.matiere.unite} par bandage</small>
+        </span>
+        <b data-restant>≈ {e.fabrications}</b>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .etapes { margin: 1rem 0 0; padding: 0; list-style: none; }
+  li {
+    display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center;
+    margin-bottom: 0.4rem; padding: 0.55rem 0.75rem;
+    border-inline-start: 12px solid var(--c); background: var(--wd-carte);
+  }
+  b { font-variant-numeric: lining-nums tabular-nums; }
+  small { display: block; font-size: 0.875rem; color: var(--sl-color-gray-2); }
+  .fait { opacity: 0.65; }
+  .fait span { text-decoration: line-through; }
+  .en-cours { outline: 3px solid var(--wd-rouge); }
+</style>
