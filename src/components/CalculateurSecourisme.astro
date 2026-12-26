@@ -76,7 +76,7 @@ const besoins = tissusRestants(1);
       const n = fabricationsRestantes(e, c);
       el.classList.toggle('fait', n === 0);
       el.classList.toggle('en-cours', estEnCours(e, c));
-      el.querySelector('[data-restant]')!.textContent = n ? `≈ ${n}` : 'Fait';
+      el.querySelector('[data-valeur]')!.textContent = n ? `≈ ${n}` : 'Fait';
     });
   }
 
@@ -99,6 +99,7 @@ const besoins = tissusRestants(1);
 
 <style>
   .calculateur {
+    container-type: inline-size;
     padding: 1rem 1.25rem;
     border: 2px solid var(--wd-or);
     border-radius: 6px;
@@ -140,6 +141,8 @@ const besoins = tissusRestants(1);
   .note { margin: 0.6rem 0 0; font-size: 0.9375rem; color: #dbe6ff; }
   @media (max-width: 40rem) {
     .calculateur { padding: 0.9rem; }
+  }
+  @container (max-width: 32rem) {
     .rouleau { height: 76px; }
     .tissu { writing-mode: vertical-rl; font-size: 0.8125rem; }
   }

@@ -1,0 +1,49 @@
+---
+/** Liste d'étapes colorées, commune à tous les guides. */
+export interface Etape {
+  /** Tranche ou niveau, par exemple « 1-40 ». */
+  repere: string;
+  titre: string;
+  detail?: string;
+  /** Affiché à droite, par exemple « ≈ 50 ». */
+  valeur?: string;
+  /** Couleur du bord ; doré par défaut. */
+  couleur?: string;
+  /** Pour qu'un script de guide retrouve l'étape. */
+  id?: string | number;
+}
+
+interface Props {
+  etapes: Etape[];
+}
+const { etapes } = Astro.props;
+---
+
+<ol class="etapes not-content">
+  {
+    etapes.map((e) => (
+      <li data-etape={e.id} style={e.couleur && `--c:${e.couleur}`}>
+        <b>{e.repere}</b>
+        <span>
+          {e.titre}
+          {e.detail && <small>{e.detail}</small>}
+        </span>
+        {e.valeur && <b data-valeur>{e.valeur}</b>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .etapes { margin: 1rem 0 0; padding: 0; list-style: none; }
+  li {
+    display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center;
+    margin-bottom: 0.4rem; padding: 0.55rem 0.75rem;
+    border-inline-start: 12px solid var(--c, var(--wd-or)); background: var(--wd-carte);
+  }
+  b { font-variant-numeric: lining-nums tabular-nums; }
+  small { display: block; font-size: 0.875rem; color: var(--sl-color-gray-2); }
+  .fait { opacity: 0.65; }
+  .fait span { text-decoration: line-through; }
+  .en-cours { outline: 3px solid var(--wd-rouge); }
+</style>

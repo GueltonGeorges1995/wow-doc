@@ -1,0 +1,77 @@
+---
+/** Rend cochables les listes « - [ ] » qu'il contient et retient les coches dans le navigateur. */
+interface Props {
+  /** Nom unique du guide, par exemple « peche-cuisine ». Ne plus le changer une fois en ligne. */
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<wd-taches data-id={id}>
+  <slot />
+  <p class="suivi" hidden>
+    <span data-compte aria-live="polite"></span>
+    <button type="button" data-vider>Tout décocher</button>
+  </p>
+</wd-taches>
+
+<script>
+  import { cleTache, lireCoches } from '../guides/taches.ts';
+
+  class Taches extends HTMLElement {
+    connectedCallback() {
+      const stockage = `wow-doc:taches:${this.dataset.id}`;
+      let coches = new Set<string>();
+      try { coches = lireCoches(localStorage.getItem(stockage)); } catch {}
+
+      const cases = [...this.querySelectorAll<HTMLInputElement>('li input[type="checkbox"]')].map((box) => {
+        // Le texte devient cliquable, sans englober une éventuelle sous-liste.
+        const label = document.createElement('label');
+        box.before(label);
+        while (label.nextSibling && !(label.nextSibling instanceof HTMLUListElement)) label.append(label.nextSibling);
+        box.disabled = false;
+        return { box, cle: cleTache(label.textContent ?? '') };
+      });
+
+      const compte = this.querySelector('[data-compte]')!;
+      const afficher = () => {
+        cases.forEach(({ box, cle }) => (box.checked = coches.has(cle)));
+        compte.textContent = `${cases.filter(({ box }) => box.checked).length} sur ${cases.length} faites`;
+      };
+      const enregistrer = () => {
+        try { localStorage.setItem(stockage, JSON.stringify([...coches])); } catch {}
+        afficher();
+      };
+
+      cases.forEach(({ box, cle }) =>
+        box.addEventListener('change', () => {
+          if (box.checked) coches.add(cle);
+          else coches.delete(cle);
+          enregistrer();
+        }),
+      );
+      this.querySelector('[data-vider]')!.addEventListener('click', () => {
+        coches.clear();
+        enregistrer();
+      });
+      this.querySelector<HTMLElement>('.suivi')!.hidden = false;
+      afficher();
+    }
+  }
+  customElements.define('wd-taches', Taches);
+</script>
+
+<style>
+  wd-taches { display: block; }
+  wd-taches :global(ul.contains-task-list) { padding: 0; list-style: none; }
+  wd-taches :global(ul ul.contains-task-list) { padding-inline-start: 2rem; }
+  wd-taches :global(label) { display: block; padding: 0.3rem 0 0.3rem 2rem; cursor: pointer; }
+  wd-taches :global(label input) { width: 1.2rem; height: 1.2rem; margin: 0 0.8rem 0 -2rem; vertical-align: -0.2rem; accent-color: var(--sl-color-accent); }
+  wd-taches :global(label:has(input:checked)) { color: var(--sl-color-gray-3); text-decoration: line-through; }
+  .suivi { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+  .suivi[hidden] { display: none; }
+  .suivi button {
+    min-height: 44px; margin: 0; padding: 0 1rem; border: 1px solid var(--wd-or); border-radius: 4px;
+    background: var(--wd-carte); color: inherit; font: inherit; cursor: pointer;
+  }
+</style>

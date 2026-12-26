@@ -1,3 +1,7 @@
+## Guides
+
+Avant de créer, d'importer ou de modifier un guide, lire `docs/agents/guides.md`. Modèle à copier : `docs/modele-guide.mdx`.
+
 ## Agent skills
 
 ### Issue tracker

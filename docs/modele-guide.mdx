@@ -1,0 +1,41 @@
+---
+title: Nom du guide 1-300
+description: Une phrase qui dit à quoi mène le guide et pour qui.
+verifieLe: 2026-12-26
+---
+
+import AVerifier from '../../../components/AVerifier.astro';
+import Etapes from '../../../components/Etapes.astro';
+import Taches from '../../../components/Taches.astro';
+
+Côté Alliance. Une ou deux phrases : ce que tu obtiens à la fin, et comment utiliser la page.
+
+## 1 à 150 : le lieu ou l'action
+
+L'essentiel d'abord, en phrases courtes. Les noms du jeu en français, avec un lien [Wowhead](https://www.wowhead.com/forever/fr/) quand il aide.
+
+<Etapes
+  etapes={[
+    { repere: '1-75', titre: 'Ce que tu fabriques', detail: '1 tissu par pièce', valeur: '≈ 50' },
+    { repere: '75-150', titre: 'La suite', detail: '2 tissus par pièce', valeur: '≈ 65' },
+  ]}
+/>
+
+<AVerifier>
+  Ce qui n'est pas confirmé, et quoi faire si c'est faux.
+</AVerifier>
+
+## 150 à 300 : la suite
+
+<Taches id="nom-du-guide">
+
+- [ ] Une action à cocher
+- [ ] Une action avec des étapes :
+  - [ ] la première
+  - [ ] la seconde
+
+</Taches>
+
+## Sources
+
+[Nom du site](https://www.wowhead.com/forever/fr/) et, si besoin, une phrase sur ce qui diffère entre les sources.
