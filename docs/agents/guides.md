@@ -29,7 +29,7 @@ Intro d'une ou deux phrases, élément interactif s'il y en a un, étapes dans l
 ## Texte
 
 - Tutoiement, phrases courtes, comme à un ami. Rien de personnel, rien sur la méthode de recherche.
-- Noms du jeu en français seulement, liens vers `https://www.wowhead.com/forever/fr/`. Si le nom français est introuvable, demander à l'utilisateur, ne jamais l'inventer.
+- Noms du jeu en français seulement, liens vers `https://www.wowhead.com/forever/fr/`. Si le nom français est introuvable, demander à l'utilisateur, ne jamais l'inventer. S'il ne le connaît pas non plus, garder le nom anglais avec son accord.
 - À l'import d'un artefact, garder les faits, les chiffres et les sources. Seule la forme change.
 - `verifieLe` est la date à laquelle les informations ont été vérifiées, pas celle de l'import.
 

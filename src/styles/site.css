@@ -62,3 +62,17 @@ h1, .site-title {
 body {
   font-variant-numeric: lining-nums;
 }
+
+/* Un titre sur deux lignes n'est souligné qu'en bas. */
+.sl-markdown-content .sl-heading-wrapper.level-h2 > h2 {
+  display: inline-block;
+  max-width: calc(100% - 3rem);
+}
+
+/* Quatre onglets tiennent sur un téléphone. */
+@media (max-width: 30rem) {
+  .sl-markdown-content starlight-tabs [role='tab'] {
+    padding-inline: 0.6rem;
+    white-space: nowrap;
+  }
+}
